@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Syndic",
+    "slug": "syndic-portail",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ma.syndic.portail"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "ma.syndic.portail"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "syndic",
+    "extra": {
+      "supportsRTL": true
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-localization"
+    ]
+  }
+}
