@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: postgres
+      DATABASE_URL: postgres://syndic_app:app-ci@localhost:5432/syndic_test
+      DATABASE_PLATFORM_URL: postgres://syndic_platform:platform-ci@localhost:5432/syndic_test
+      DATABASE_ADMIN_URL: postgres://syndic_owner:owner-ci@localhost:5432/syndic_test
+      JWT_SECRET: secret-de-ci-suffisamment-long-0123456789
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Préparer la base de test
+        run: |
+          psql -h localhost -U postgres -c "CREATE ROLE syndic_owner LOGIN PASSWORD 'owner-ci'"
+          psql -h localhost -U postgres -c "CREATE DATABASE syndic_test OWNER syndic_owner"
+          psql -h localhost -U postgres -d syndic_test -c "ALTER SCHEMA public OWNER TO syndic_owner"
+          psql -h localhost -U postgres -v app_password=app-ci -v platform_password=platform-ci -f apps/api/scripts/bootstrap-roles.sql
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
