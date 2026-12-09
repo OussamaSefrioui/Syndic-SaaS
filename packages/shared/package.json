@@ -1,0 +1,18 @@
+{
+  "name": "@syndic/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schémas Zod et types partagés entre l'API, le web et le mobile",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
