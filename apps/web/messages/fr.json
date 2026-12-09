@@ -1,0 +1,199 @@
+{
+  "app": {
+    "nom": "Syndic SaaS",
+    "deconnexion": "Se déconnecter",
+    "langue": "العربية"
+  },
+  "nav": {
+    "pilotage": "Pilotage",
+    "coproprietes": "Copropriétés",
+    "finances": "Finances",
+    "lots": "Lots et copropriétaires",
+    "appels": "Appels de fonds",
+    "situation": "Situation des paiements",
+    "portail": "Mon espace"
+  },
+  "login": {
+    "titre": "Connexion",
+    "email": "Email",
+    "motDePasse": "Mot de passe",
+    "valider": "Se connecter",
+    "erreur": "Identifiants invalides",
+    "espace": "Choisir un espace",
+    "espaceAide": "Votre compte a accès à plusieurs sociétés."
+  },
+  "copros": {
+    "titre": "Copropriétés",
+    "nouvelle": "Nouvelle copropriété",
+    "nom": "Nom",
+    "type": "Type",
+    "ville": "Ville",
+    "adresse": "Adresse",
+    "titreFoncier": "Titre foncier",
+    "creer": "Créer",
+    "aucune": "Aucune copropriété pour l'instant.",
+    "types": {
+      "immeuble": "Immeuble",
+      "villas": "Résidence de villas",
+      "multi_immeubles": "Résidence de plusieurs immeubles",
+      "parcelles": "Parcelles de villas",
+      "mixte": "Résidence mixte",
+      "bureaux": "Bureaux"
+    }
+  },
+  "lots": {
+    "titre": "Lots et copropriétaires",
+    "resume": "{lots} lots · {tantiemes} tantièmes",
+    "lot": "Lot",
+    "type": "Type",
+    "batiment": "Bât.",
+    "etage": "Étage",
+    "surface": "Surface",
+    "tantiemes": "Tantièmes",
+    "proprietaire": "Propriétaire",
+    "reference": "Réf. virement",
+    "nouveau": "Nouveau lot",
+    "ajouter": "Ajouter",
+    "numero": "Numéro",
+    "importer": "Importer un fichier Excel",
+    "modele": "Télécharger le modèle",
+    "dateOuverture": "Date d'ouverture",
+    "lancerImport": "Importer",
+    "importOk": "{lots} lots importés, {personnes} copropriétaires créés.",
+    "importKo": "Import refusé : corrigez les lignes suivantes, rien n'a été enregistré.",
+    "ligne": "Ligne {n}",
+    "types": {
+      "appartement": "Appartement",
+      "villa": "Villa",
+      "bureau": "Bureau",
+      "commerce": "Commerce",
+      "parking": "Parking",
+      "cave": "Cave",
+      "terrain": "Terrain"
+    }
+  },
+  "appels": {
+    "titre": "Appels de fonds",
+    "nouveau": "Nouvel appel de fonds",
+    "libelle": "Libellé",
+    "typeAppel": "Type",
+    "mode": "Calcul",
+    "repartition": "Montant global réparti",
+    "parLot": "Montant fixe par lot",
+    "montantGlobal": "Montant global (MAD)",
+    "montantParLot": "Montant par lot (MAD)",
+    "cle": "Clé de répartition",
+    "cleTantiemes": "Tantièmes",
+    "clePartsEgales": "Parts égales",
+    "periode": "Période couverte",
+    "du": "Du",
+    "au": "Au",
+    "periodicite": "Périodicité",
+    "nombre": "Nombre d'échéances",
+    "premiere": "Première échéance",
+    "apercu": "Aperçu de la répartition",
+    "creer": "Enregistrer le brouillon",
+    "emettre": "Émettre les échéances",
+    "annuler": "Annuler l'appel",
+    "statut": "Statut",
+    "montant": "Montant appelé",
+    "aucun": "Aucun appel de fonds.",
+    "echeancesGenerees": "{n} échéances générées.",
+    "types": {
+      "budget": "Charges courantes",
+      "reserve": "Fonds de réserve",
+      "exceptionnel": "Appel exceptionnel",
+      "frais_individuel": "Frais individuels"
+    },
+    "statuts": {
+      "brouillon": "Brouillon",
+      "emis": "Émis",
+      "annule": "Annulé"
+    },
+    "periodicites": {
+      "ponctuelle": "Ponctuelle",
+      "mensuelle": "Mensuelle",
+      "trimestrielle": "Trimestrielle",
+      "semestrielle": "Semestrielle",
+      "annuelle": "Annuelle",
+      "biennale": "Tous les 2 ans"
+    }
+  },
+  "situation": {
+    "titre": "Situation des paiements",
+    "auDate": "Au",
+    "appele": "Appelé",
+    "encaisse": "Encaissé",
+    "reste": "Reste à payer",
+    "retard": "En retard",
+    "taux": "Taux de paiement",
+    "lotsAJour": "Lots à jour",
+    "anciennete": "Ancienneté des impayés",
+    "exporter": "Exporter les impayés (Excel)",
+    "aJour": "À jour",
+    "retardJ": "Retard {j} j",
+    "prochaine": "Prochaine échéance",
+    "joursRetard": "Jours de retard",
+    "tranches": {
+      "j0_30": "0-30 j",
+      "j31_90": "31-90 j",
+      "j91_180": "91-180 j",
+      "plus180": "+180 j"
+    }
+  },
+  "lot": {
+    "echeances": "Échéances",
+    "date": "Date",
+    "libelle": "Libellé",
+    "montant": "Montant",
+    "paye": "Payé",
+    "du": "Reste dû",
+    "statut": "Statut",
+    "encaissements": "Encaissements",
+    "recu": "Reçu",
+    "mode": "Mode",
+    "reference": "Référence",
+    "nouvelEncaissement": "Saisir un encaissement",
+    "enregistrer": "Enregistrer",
+    "contrePasser": "Contre-passer",
+    "motif": "Motif",
+    "echelonner": "Échelonner l'arriéré",
+    "versements": "Nombre de versements mensuels",
+    "debut": "Premier versement",
+    "valider": "Valider l'échelonnement",
+    "montantEchelonne": "Montant à échelonner",
+    "aucuneEcheue": "Aucune échéance échue à échelonner.",
+    "statuts": {
+      "a_venir": "À venir",
+      "echue": "Échue",
+      "payee": "Payée",
+      "reechelonnee": "Rééchelonnée",
+      "annulee": "Annulée"
+    },
+    "modes": {
+      "carte": "Carte",
+      "virement": "Virement",
+      "cheque": "Chèque",
+      "especes": "Espèces",
+      "versement": "Versement en agence"
+    },
+    "statutsPaiement": {
+      "valide": "Valide",
+      "contre_passe": "Contre-passé",
+      "contre_passation": "Contre-passation"
+    }
+  },
+  "portail": {
+    "titre": "Mon espace copropriétaire",
+    "solde": "Reste à payer",
+    "aucunLot": "Aucun lot rattaché à votre compte.",
+    "refVirement": "Référence à indiquer sur vos virements"
+  },
+  "commun": {
+    "enregistrement": "Enregistrement…",
+    "erreur": "Une erreur est survenue",
+    "retour": "Retour",
+    "voir": "Voir",
+    "total": "Total"
+  }
+}

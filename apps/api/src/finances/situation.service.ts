@@ -5,7 +5,7 @@ import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { AuthContext } from '../auth/auth.types';
 import { assertCopropriete, assertLotVisible, proprieteActive } from '../common/access';
 import { DbService, Tx } from '../db/db.service';
-import { copropriete, fundCall, fundCallLine, installment, lot, ownership, payment, person } from '../db/schema';
+import { copropriete, fundCall, fundCallLine, installment, installmentPlan, lot, ownership, payment, person } from '../db/schema';
 
 type Row = typeof installment.$inferSelect;
 
@@ -53,8 +53,9 @@ export class SituationService {
 
   private async situationLot(tx: Tx, l: typeof lot.$inferSelect, asOf: string) {
     const echeances = await tx
-      .select({ e: installment, libelle: fundCall.libelle })
+      .select({ e: installment, libelle: fundCall.libelle, origine: installmentPlan.origine, motif: installmentPlan.motif })
       .from(installment)
+      .innerJoin(installmentPlan, eq(installmentPlan.id, installment.planId))
       .leftJoin(fundCallLine, eq(fundCallLine.id, installment.fundCallLineId))
       .leftJoin(fundCall, eq(fundCall.id, fundCallLine.fundCallId))
       .where(eq(installment.lotId, l.id))
@@ -71,14 +72,16 @@ export class SituationService {
       proprietaires,
       date: asOf,
       situation: exposer(s),
-      echeances: echeances.map(({ e, libelle }) => ({
+      echeances: echeances.map(({ e, libelle, origine, motif }) => ({
         id: e.id,
-        libelle: libelle ?? (e.statut === 'active' ? 'Échéancier' : 'Échéance'),
+        libelle: libelle ?? (origine === 'solde_ouverture' ? "Solde d'ouverture" : `Échelonnement ${e.rang}${motif ? ` · ${motif}` : ''}`),
+        origine,
         rang: e.rang,
         dateEcheance: e.dateEcheance,
         montant: e.montant,
         montantPaye: e.montantPaye,
-        resteDu: fromCents(Math.max(0, toCents(e.montant) - toCents(e.montantPaye))),
+        // Une échéance rééchelonnée ou annulée ne doit plus rien : son reste est reporté ou effacé.
+        resteDu: e.statut === 'active' ? fromCents(Math.max(0, toCents(e.montant) - toCents(e.montantPaye))) : '0.00',
         statut: e.statut === 'active' ? statutEcheance(versCalcul(e), asOf) : e.statut,
         planId: e.planId,
       })),

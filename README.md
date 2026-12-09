@@ -10,7 +10,7 @@ Référence : cahier des charges et document d'architecture technique du projet.
 | `packages/finance` | `@syndic/finance` : calculs purs (répartition aux tantièmes, échéanciers, échelonnement libre, imputation, situation de paiement). Partagé API / web / mobile. |
 | `packages/shared` | `@syndic/shared` : schémas Zod et types partagés. |
 | `apps/api` | API NestJS 11 + Drizzle sur PostgreSQL 16 avec Row Level Security. |
-| `apps/web` | Front Next.js (à venir). |
+| `apps/web` | Front Next.js 16 (App Router, Tailwind 4, next-intl) : espace gestion et portail copropriétaire web, français et arabe (RTL). |
 | `apps/mobile` | Application Expo (à venir). |
 
 ## Isolation multi-tenant
@@ -31,6 +31,8 @@ cp apps/api/.env.example apps/api/.env   # puis adapter les mots de passe (app-l
 pnpm build
 cd apps/api && set -a && . ./.env && set +a
 pnpm db:migrate && pnpm db:seed && pnpm start   # API sur :3001, documentation OpenAPI sur /docs
+# Dans un autre terminal :
+cd apps/web && API_URL=http://localhost:3001/v1 pnpm dev   # web sur :3000 (admin@demo.test / admin-demo-123)
 ```
 
 ## Tests
@@ -50,3 +52,13 @@ vers une base de test dédiée (son schéma `public` est recréé à chaque lanc
 - Appels de fonds : brouillon avec répartition aux tantièmes ou montant par lot, émission en échéances (mensuelle à biennale ou ponctuelle), annulation, échelonnement libre d'un arriéré.
 - Encaissements : chèque, espèces, virement, versement, carte ; imputation automatique ou manuelle, trop-perçu, reçu numéroté par copropriété et par année, contre-passation (jamais de suppression).
 - Situation des paiements : par lot, par copropriété, export Excel des impayés, portail copropriétaire (`/v1/moi/situation`).
+
+## Front web (lot 2)
+
+- Connexion par cookie httpOnly, sélecteur d'espace si le compte a plusieurs sociétés.
+- Copropriétés, lots et copropriétaires, import Excel avec retour ligne par ligne.
+- Appels de fonds avec aperçu de la répartition calculé par `@syndic/finance` (le même calcul que l'API), émission, annulation.
+- Situation des paiements : indicateurs, ancienneté, lots triés par retard, export Excel des impayés.
+- Fiche lot : échéances, encaissements, saisie d'encaissement, contre-passation, assistant d'échelonnement de l'arriéré.
+- Portail copropriétaire web : solde, prochaine échéance, référence de virement, reçus.
+- Bascule français / arabe (mise en page RTL), montants au format marocain (12 345,67 MAD).
