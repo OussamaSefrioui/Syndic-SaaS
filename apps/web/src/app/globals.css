@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-marque: var(--marque, #1d63d6);
+  --font-sans: Inter, 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+body { @apply bg-stone-50 text-stone-900 antialiased; }
+
+@utility carte { @apply rounded-xl border border-stone-200 bg-white; }
+@utility btn { @apply inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50; }
+@utility btn-primaire { @apply btn bg-marque text-white hover:opacity-90; }
+@utility btn-secondaire { @apply btn border border-stone-300 bg-white hover:bg-stone-50; }
+@utility champ { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-marque focus:ring-2 focus:ring-marque/20; }
+@utility etiquette { @apply mb-1 block text-sm font-medium text-stone-700; }
+@utility num { @apply text-end tabular-nums; }
+@utility pastille { @apply inline-block rounded-md px-2 py-0.5 text-xs font-medium; }
+@utility tableau {
+  @apply w-full text-sm;
+  & th { @apply border-b border-stone-200 px-4 py-2.5 text-start font-medium text-stone-500; }
+  & td { @apply border-b border-stone-100 px-4 py-2.5 whitespace-nowrap; }
+}

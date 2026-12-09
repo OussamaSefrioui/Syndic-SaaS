@@ -21,17 +21,13 @@ export function fromCents(cents: Cents): string {
   return `${sign}${Math.floor(abs / 100)}.${String(abs % 100).padStart(2, '0')}`;
 }
 
-/** Format marocain : 12 345,67 MAD (espace insécable fine comme séparateur de milliers). */
+/**
+ * Format marocain : 12 345,67 MAD (espace comme séparateur de milliers, virgule décimale).
+ * fr-MA d'ICU groupe avec des points : on utilise la mise en forme fr-FR, conforme à l'usage.
+ */
 export function formatMAD(cents: Cents, locale: 'fr' | 'ar' = 'fr'): string {
-  const n = cents / 100;
-  if (locale === 'ar') {
-    return new Intl.NumberFormat('ar-MA', { style: 'currency', currency: 'MAD' }).format(n);
-  }
-  return new Intl.NumberFormat('fr-MA', {
-    style: 'currency',
-    currency: 'MAD',
-    minimumFractionDigits: 2,
-  }).format(n);
+  const n = new Intl.NumberFormat(locale === 'ar' ? 'ar-MA' : 'fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(cents / 100);
+  return locale === 'ar' ? `${n} د.م.` : `${n} MAD`;
 }
 
 export function sum(values: readonly Cents[]): Cents {

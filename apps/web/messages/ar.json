@@ -1,0 +1,199 @@
+{
+  "app": {
+    "nom": "سانديك ساس",
+    "deconnexion": "تسجيل الخروج",
+    "langue": "Français"
+  },
+  "nav": {
+    "pilotage": "القيادة",
+    "coproprietes": "الملكيات المشتركة",
+    "finances": "المالية",
+    "lots": "الأجزاء والملاك",
+    "appels": "طلبات الأداء",
+    "situation": "وضعية الأداءات",
+    "portail": "فضائي"
+  },
+  "login": {
+    "titre": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "motDePasse": "كلمة المرور",
+    "valider": "دخول",
+    "erreur": "بيانات الدخول غير صحيحة",
+    "espace": "اختيار الفضاء",
+    "espaceAide": "حسابك مرتبط بعدة شركات."
+  },
+  "copros": {
+    "titre": "الملكيات المشتركة",
+    "nouvelle": "ملكية مشتركة جديدة",
+    "nom": "الاسم",
+    "type": "النوع",
+    "ville": "المدينة",
+    "adresse": "العنوان",
+    "titreFoncier": "الرسم العقاري",
+    "creer": "إنشاء",
+    "aucune": "لا توجد ملكيات مشتركة بعد.",
+    "types": {
+      "immeuble": "عمارة",
+      "villas": "إقامة فيلات",
+      "multi_immeubles": "إقامة متعددة العمارات",
+      "parcelles": "قطع فيلات",
+      "mixte": "إقامة مختلطة",
+      "bureaux": "مكاتب"
+    }
+  },
+  "lots": {
+    "titre": "الأجزاء والملاك",
+    "resume": "{lots} جزء · {tantiemes} حصة",
+    "lot": "الجزء",
+    "type": "النوع",
+    "batiment": "العمارة",
+    "etage": "الطابق",
+    "surface": "المساحة",
+    "tantiemes": "الحصص",
+    "proprietaire": "المالك",
+    "reference": "مرجع التحويل",
+    "nouveau": "جزء جديد",
+    "ajouter": "إضافة",
+    "numero": "الرقم",
+    "importer": "استيراد ملف إكسل",
+    "modele": "تحميل النموذج",
+    "dateOuverture": "تاريخ الافتتاح",
+    "lancerImport": "استيراد",
+    "importOk": "تم استيراد {lots} جزء وإنشاء {personnes} مالك.",
+    "importKo": "تم رفض الاستيراد: صحح الأسطر التالية، لم يتم تسجيل أي شيء.",
+    "ligne": "السطر {n}",
+    "types": {
+      "appartement": "شقة",
+      "villa": "فيلا",
+      "bureau": "مكتب",
+      "commerce": "محل تجاري",
+      "parking": "موقف",
+      "cave": "قبو",
+      "terrain": "أرض"
+    }
+  },
+  "appels": {
+    "titre": "طلبات الأداء",
+    "nouveau": "طلب أداء جديد",
+    "libelle": "البيان",
+    "typeAppel": "النوع",
+    "mode": "طريقة الحساب",
+    "repartition": "مبلغ إجمالي موزع",
+    "parLot": "مبلغ ثابت لكل جزء",
+    "montantGlobal": "المبلغ الإجمالي (درهم)",
+    "montantParLot": "المبلغ لكل جزء (درهم)",
+    "cle": "مفتاح التوزيع",
+    "cleTantiemes": "الحصص",
+    "clePartsEgales": "بالتساوي",
+    "periode": "الفترة",
+    "du": "من",
+    "au": "إلى",
+    "periodicite": "الدورية",
+    "nombre": "عدد الأقساط",
+    "premiere": "القسط الأول",
+    "apercu": "معاينة التوزيع",
+    "creer": "حفظ المسودة",
+    "emettre": "إصدار الأقساط",
+    "annuler": "إلغاء الطلب",
+    "statut": "الحالة",
+    "montant": "المبلغ المطلوب",
+    "aucun": "لا توجد طلبات أداء.",
+    "echeancesGenerees": "تم إنشاء {n} قسط.",
+    "types": {
+      "budget": "التكاليف الجارية",
+      "reserve": "صندوق الاحتياط",
+      "exceptionnel": "طلب استثنائي",
+      "frais_individuel": "مصاريف فردية"
+    },
+    "statuts": {
+      "brouillon": "مسودة",
+      "emis": "صادر",
+      "annule": "ملغى"
+    },
+    "periodicites": {
+      "ponctuelle": "مرة واحدة",
+      "mensuelle": "شهرية",
+      "trimestrielle": "فصلية",
+      "semestrielle": "نصف سنوية",
+      "annuelle": "سنوية",
+      "biennale": "كل سنتين"
+    }
+  },
+  "situation": {
+    "titre": "وضعية الأداءات",
+    "auDate": "بتاريخ",
+    "appele": "المطلوب",
+    "encaisse": "المحصل",
+    "reste": "الباقي",
+    "retard": "المتأخر",
+    "taux": "نسبة الأداء",
+    "lotsAJour": "أجزاء في وضعية سليمة",
+    "anciennete": "أقدمية المتأخرات",
+    "exporter": "تصدير المتأخرات (إكسل)",
+    "aJour": "سليم",
+    "retardJ": "تأخر {j} يوم",
+    "prochaine": "القسط القادم",
+    "joursRetard": "أيام التأخر",
+    "tranches": {
+      "j0_30": "0-30 يوم",
+      "j31_90": "31-90 يوم",
+      "j91_180": "91-180 يوم",
+      "plus180": "+180 يوم"
+    }
+  },
+  "lot": {
+    "echeances": "الأقساط",
+    "date": "التاريخ",
+    "libelle": "البيان",
+    "montant": "المبلغ",
+    "paye": "المؤدى",
+    "du": "الباقي",
+    "statut": "الحالة",
+    "encaissements": "التحصيلات",
+    "recu": "الوصل",
+    "mode": "الطريقة",
+    "reference": "المرجع",
+    "nouvelEncaissement": "تسجيل تحصيل",
+    "enregistrer": "تسجيل",
+    "contrePasser": "إلغاء بقيد عكسي",
+    "motif": "السبب",
+    "echelonner": "جدولة المتأخرات",
+    "versements": "عدد الدفعات الشهرية",
+    "debut": "الدفعة الأولى",
+    "valider": "تأكيد الجدولة",
+    "montantEchelonne": "المبلغ المراد جدولته",
+    "aucuneEcheue": "لا توجد أقساط متأخرة للجدولة.",
+    "statuts": {
+      "a_venir": "قادم",
+      "echue": "مستحق",
+      "payee": "مؤدى",
+      "reechelonnee": "مُعاد جدولته",
+      "annulee": "ملغى"
+    },
+    "modes": {
+      "carte": "بطاقة",
+      "virement": "تحويل",
+      "cheque": "شيك",
+      "especes": "نقدا",
+      "versement": "إيداع بالوكالة"
+    },
+    "statutsPaiement": {
+      "valide": "صالح",
+      "contre_passe": "ملغى بقيد عكسي",
+      "contre_passation": "قيد عكسي"
+    }
+  },
+  "portail": {
+    "titre": "فضاء المالك",
+    "solde": "الباقي للأداء",
+    "aucunLot": "لا يوجد جزء مرتبط بحسابك.",
+    "refVirement": "المرجع الواجب ذكره في تحويلاتك"
+  },
+  "commun": {
+    "enregistrement": "جارٍ التسجيل…",
+    "erreur": "حدث خطأ",
+    "retour": "رجوع",
+    "voir": "عرض",
+    "total": "المجموع"
+  }
+}
