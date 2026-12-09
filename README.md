@@ -11,7 +11,7 @@ Référence : cahier des charges et document d'architecture technique du projet.
 | `packages/shared` | `@syndic/shared` : schémas Zod et types partagés. |
 | `apps/api` | API NestJS 11 + Drizzle sur PostgreSQL 16 avec Row Level Security. |
 | `apps/web` | Front Next.js 16 (App Router, Tailwind 4, next-intl) : espace gestion et portail copropriétaire web, français et arabe (RTL). |
-| `apps/mobile` | Application Expo (à venir). |
+| `apps/mobile` | Application Expo (SDK 58) : portail copropriétaire iOS / Android, français et arabe. |
 
 ## Isolation multi-tenant
 
@@ -62,3 +62,16 @@ vers une base de test dédiée (son schéma `public` est recréé à chaque lanc
 - Fiche lot : échéances, encaissements, saisie d'encaissement, contre-passation, assistant d'échelonnement de l'arriéré.
 - Portail copropriétaire web : solde, prochaine échéance, référence de virement, reçus.
 - Bascule français / arabe (mise en page RTL), montants au format marocain (12 345,67 MAD).
+
+## Application mobile (lot 3)
+
+Portail copropriétaire Expo : connexion (jeton dans le trousseau sécurisé), sélecteur d'espace, solde et prochaine
+échéance, bouton Payer (référence de virement en attendant la passerelle de paiement), échéances et reçus,
+plusieurs lots, bascule français / arabe en mise en page de droite à gauche.
+
+```bash
+cd apps/mobile
+EXPO_PUBLIC_API_URL=http://<ip-du-poste>:3001/v1 pnpm start   # puis Expo Go ou un build de développement
+```
+
+Pour l'aperçu web (`pnpm web`), lancer l'API avec `CORS_ORIGINS=http://localhost:8081`.

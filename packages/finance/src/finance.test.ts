@@ -3,6 +3,7 @@ import {
   addMonths,
   calculerSituation,
   echelonnementLibre,
+  formatMAD,
   fromCents,
   genererEcheancesRegulieres,
   imputerPlusAncienne,
@@ -22,6 +23,10 @@ describe('montants', () => {
     expect(fromCents(123456)).toBe('1234.56');
     expect(fromCents(-7)).toBe('-0.07');
     expect(() => toCents('12.345')).toThrow();
+  });
+
+  it('formate au format marocain', () => {
+    expect(formatMAD(15210000).replace(/[\u202f\u00a0]/g, ' ')).toBe('152 100,00 MAD');
   });
 });
 
